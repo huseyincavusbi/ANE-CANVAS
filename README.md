@@ -6,11 +6,9 @@ It bypasses Apple's standard high-level frameworks (like CoreML) and uses revers
 
 ## Concept: Physics as Convolutions
 
-The ANE is a piece of silicon specifically designed to perform convolutions extremely fast and with almost zero power consumption.
+The ANE is dedicated silicon for accelerating neural network inference — matrix multiplications, convolutions, activations — at very low power.
 
-In physics simulations (like fluid dynamics, heat diffusion, or Cellular Automata), the state of a single point in the next frame depends entirely on the current state of that point and its immediate neighbors. This relationship perfectly matches a **3x3 Convolutional Filter**.
-
-Instead of training an AI model, we *hardcode* physics rules directly into the neural network's weights. The ANE processes all pixels simultaneously, allowing for massive simulations while the main CPU and GPU remain practically asleep.
+In physics simulations like heat diffusion or Cellular Automata, the next state of each cell depends only on its immediate neighbors. This maps directly onto a **3x3 convolution**. Instead of training a model, we hardcode physics rules as convolution weights. The ANE then processes every cell simultaneously, leaving the CPU and GPU nearly idle.
 
 ## Setup
 
